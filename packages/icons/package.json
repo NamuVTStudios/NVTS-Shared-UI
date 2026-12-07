@@ -1,19 +1,19 @@
 {
-  "name": "@nvts/icons",
-  "version": "0.1.0",
-  "description": "Iconos SVG e identidades gráficas de NamuVT Studios",
-  "license": "MIT",
-  "type": "module",
-  "sideEffects": false,
-  "files": [
-    "assets",
-    "src"
-  ],
-  "exports": {
-    "./ui/*": "./assets/ui/*",
-    "./tools/*": "./assets/tools/*",
-    "./brand/png/*": "./assets/branding/PNG/*",
-    "./brand/svg/*": "./assets/branding/SVG/*",
-    "./manifest": "./src/manifest.json"
-  }
+    "name": "@nvts/icons",
+    "version": "0.1.0",
+    "description": "Iconos SVG e identidades gráficas de NamuVT Studios",
+    "license": "MIT",
+    "type": "module",
+    "sideEffects": false,
+    "files": [
+        "assets",
+        "src"
+    ],
+    "exports": {
+        "./ui/*": "./assets/ui/*",
+        "./tools/*": "./assets/tools/*",
+        "./brand/png/*": "./assets/branding/PNG/*",
+        "./brand/svg/*": "./assets/branding/SVG/*",
+        "./manifest": "./src/manifest.json"
+    }
 }

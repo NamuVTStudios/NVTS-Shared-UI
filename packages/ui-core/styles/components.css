@@ -650,3 +650,36 @@
         transition-duration: 0.01ms !important;
     }
 }
+
+
+/* Shared regional language selector and header controls. */
+.nvts-product-header__controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-width: 0;
+}
+
+.nvts-ui-locale-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+}
+
+.nvts-ui-locale-control select {
+    min-height: 34px;
+    max-width: min(240px, 42vw);
+    padding: 6px 10px;
+    border: 1px solid var(--nvts-border);
+    border-radius: var(--nvts-radius-sm);
+    background: var(--nvts-control-bg);
+    color: var(--nvts-text);
+}
+
+@media (max-width: 720px) {
+    .nvts-product-header { align-items: flex-start; flex-direction: column; }
+    .nvts-product-header__controls { width: 100%; justify-content: flex-start; }
+}

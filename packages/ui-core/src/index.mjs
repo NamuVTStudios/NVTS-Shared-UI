@@ -1,4 +1,5 @@
 export { ThemeController, isThemePreference } from './theme/ThemeController.mjs';
+export { LocaleController, getLocaleController, createLocaleControl, observeLocalizedDOM, normalizeLocale, resetLocaleControllerForTests, LOCALE_OPTIONS, SUPPORTED_LOCALES, DEFAULT_LOCALE, translateMessage, translatePhrase } from './i18n/LocaleController.mjs';
 export { mountProductShell } from './shell/mountProductShell.mjs';
 export { createButton, createPanel, createToolbar, createDialog, trapFocus, announce } from './components/primitives.mjs';
 export { createMenu } from './components/menus.mjs';

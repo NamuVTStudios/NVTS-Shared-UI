@@ -15,7 +15,28 @@ export declare function createToolbar(options?: { label?: string; className?: st
 export declare function createDialog(options?: { title?: string; labelledBy?: string; className?: string }): { element: HTMLDialogElement; title: HTMLElement; body: HTMLElement; open: () => void; close: () => void };
 export declare function trapFocus(container: HTMLElement): () => void;
 export declare function announce(message: string, options?: { priority?: 'polite' | 'assertive'; container?: HTMLElement }): HTMLElement;
-export declare function mountProductShell(root: HTMLElement, options: { productName: string; description: string; iconUrl?: string; themeStorageKey?: string; initialTheme?: ThemePreference }): { themeController: ThemeController; destroy: () => void };
+export type NVTSLocale = 'es-419' | 'es-AR' | 'es-MX' | 'es-ES' | 'en-US' | 'en-GB';
+export interface LocaleOption { value: NVTSLocale; label: string }
+export declare const LOCALE_OPTIONS: readonly LocaleOption[];
+export declare const SUPPORTED_LOCALES: readonly NVTSLocale[];
+export declare const DEFAULT_LOCALE: NVTSLocale;
+export declare class LocaleController {
+    constructor(options?: { storage?: Storage | null; storageKey?: string; documentRef?: Document | null; navigatorRef?: Navigator | null; defaultLocale?: NVTSLocale });
+    getLocale(): NVTSLocale;
+    readStoredLocale(): string | null;
+    setLocale(locale: NVTSLocale, options?: { persist?: boolean }): NVTSLocale;
+    subscribe(listener: (detail: { locale: NVTSLocale; previous: NVTSLocale }) => void): () => void;
+    translate(key: string): string;
+    getOptions(): readonly LocaleOption[];
+}
+export declare function getLocaleController(options?: ConstructorParameters<typeof LocaleController>[0]): LocaleController;
+export declare function createLocaleControl(controller?: LocaleController, options?: { documentRef?: Document; className?: string }): { element: HTMLLabelElement; select: HTMLSelectElement; destroy: () => void };
+export declare function observeLocalizedDOM(root: Node, options?: { controller?: LocaleController; namespace?: 'common' | 'photomania' }): () => void;
+export declare function normalizeLocale(value: unknown, fallback?: NVTSLocale): NVTSLocale;
+export declare function translateMessage(key: string, locale?: NVTSLocale): string;
+export declare function translatePhrase(source: string, locale?: NVTSLocale, namespace?: 'common' | 'photomania'): string;
+export declare function resetLocaleControllerForTests(): void;
+export declare function mountProductShell(root: HTMLElement, options: { productName: string; description: string; iconUrl?: string; themeStorageKey?: string; initialTheme?: ThemePreference }): { themeController: ThemeController; localeController: LocaleController; destroy: () => void };
 export declare class CommandRegistry { register(id: string, handler: (...args: unknown[]) => unknown): () => void; execute(id: string, ...args: unknown[]): unknown; has(id: string): boolean; }
 export declare class KeyboardShortcutManager { constructor(commands: CommandRegistry, target?: EventTarget); register(id: string, shortcut: { key: string; ctrlKey?: boolean; metaKey?: boolean; altKey?: boolean; shiftKey?: boolean }): () => void; destroy(): void; }
 export declare class DockLayoutController { constructor(panelIds?: string[]); getPanelOrder(): string[]; register(panelId: string): void; move(panelId: string, targetIndex: number): string[]; restore(panelIds: string[]): string[]; serialize(): string[]; }
@@ -57,6 +78,7 @@ export declare function createTemplateGallery(options?: TemplateGalleryOptions):
     getSelectedTemplate: () => TemplateGalleryItem | null;
     selectTemplate: (id: string, notify?: boolean) => TemplateGalleryItem | null;
     setTemplates: (templates: readonly TemplateGalleryItem[]) => void;
+    setLabels: (labels?: { label?: string; filterLabel?: string; allCategoriesLabel?: string; emptyMessage?: string }) => void;
     destroy: () => void;
 };
 
