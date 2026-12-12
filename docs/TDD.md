@@ -88,3 +88,9 @@ Provide reusable visual components, design tokens, interaction contracts, and UI
 - It owns category filtering, accessible selection cards, selected-state updates, and selection callbacks.
 - It does not create or mutate documents; the consuming application applies the selected template through its own domain/controller layer.
 - Keep product-specific template definitions out of Shared UI. Shared UI renders the supplied catalogue without depending on NVTS-Shared-Core.
+
+## Shared Core library assignments
+
+The following runtime assignments are provisioned through public `@nvts/shared-core` exports. Each runtime is loaded lazily at the feature boundary; vendor bundles and WASM initialization remain owned by Shared Core.
+
+No currently retained Shared Core third-party runtime is assigned to this repository in the present integration matrix. No placeholder dependency or empty loader was added. Reassess this decision only when a concrete product workflow requires one of the installed runtimes.
