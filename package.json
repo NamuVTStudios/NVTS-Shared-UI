@@ -1,28 +1,46 @@
 {
-    "name": "@nvts/shared-ui",
-    "version": "0.2.0",
-    "private": false,
-    "type": "module",
-    "license": "MIT",
-    "description": "Reusable NVTS design system, UI primitives, theme management, commands, docking and timeline contracts.",
-    "files": [
-        "packages"
-    ],
-    "exports": {
-        ".": {
-            "types": "./packages/ui-core/src/index.d.ts",
-            "import": "./packages/ui-core/src/index.mjs"
-        },
-        "./styles/theme.css": "./packages/ui-core/styles/theme.css",
-        "./styles/components.css": "./packages/ui-core/styles/components.css",
-        "./icons/manifest": "./packages/icons/src/manifest.json",
-        "./icons/ui/*": "./packages/icons/assets/ui/*",
-        "./icons/tools/*": "./packages/icons/assets/tools/*",
-        "./icons/brand/svg/*": "./packages/icons/assets/branding/SVG/*",
-        "./icons/brand/png/*": "./packages/icons/assets/branding/PNG/*"
-    },
-    "scripts": {
-        "test": "node --test tests/*.test.mjs"
-    },
-    "packageManager": "pnpm@12.9.1"
+    "name":  "@nvts/shared-ui",
+    "version":  "0.2.0",
+    "private":  false,
+    "type":  "module",
+    "license":  "MIT",
+    "description":  "Reusable NVTS design system, UI primitives, theme management, commands, docking and timeline contracts.",
+    "files":  [
+                  "packages"
+              ],
+    "exports":  {
+                    ".":  {
+                              "types":  "./packages/ui-core/src/index.d.ts",
+                              "import":  "./packages/ui-core/src/index.mjs"
+                          },
+                    "./styles/theme.css":  "./packages/ui-core/styles/theme.css",
+                    "./styles/components.css":  "./packages/ui-core/styles/components.css",
+                    "./icons/manifest":  "./packages/icons/src/manifest.json",
+                    "./icons/ui/*":  "./packages/icons/assets/ui/*",
+                    "./icons/tools/*":  "./packages/icons/assets/tools/*",
+                    "./icons/brand/svg/*":  "./packages/icons/assets/branding/SVG/*",
+                    "./icons/brand/png/*":  "./packages/icons/assets/branding/PNG/*",
+                    "./floating-ui":  {
+                                          "types":  "./packages/floating-ui/src/index.d.ts",
+                                          "import":  "./packages/floating-ui/src/index.mjs"
+                                      },
+                    "./dockview":  {
+                                       "types":  "./packages/dockview/src/index.d.ts",
+                                       "import":  "./packages/dockview/src/index.mjs"
+                                   },
+                    "./dockview/styles.css":  "./packages/dockview/vendor/dockview/dist/styles/dockview.css",
+                    "./dockview/styles/*":  "./packages/dockview/vendor/dockview/dist/styles/*",
+                    "./tanstack-virtual":  {
+                                               "types":  "./packages/tanstack-virtual/src/index.d.ts",
+                                               "import":  "./packages/tanstack-virtual/src/index.mjs"
+                                           },
+                    "./echarts":  {
+                                      "types":  "./packages/echarts/src/index.d.ts",
+                                      "import":  "./packages/echarts/src/index.mjs"
+                                  }
+                },
+    "scripts":  {
+                    "test":  "node --test tests/*.test.mjs"
+                },
+    "packageManager":  "pnpm@12.9.1"
 }

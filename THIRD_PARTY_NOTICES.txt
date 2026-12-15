@@ -1,0 +1,36 @@
+
+## Dockview 8.11.1
+Package: dockview
+License: MIT
+Source: https://www.npmjs.com/package/dockview/v/8.11.1
+License text: packages/dockview/vendor/dockview/LICENCE.md
+
+## Dockview Core 8.11.1
+Package: dockview-core (required runtime dependency of dockview)
+License: MIT
+Source: https://www.npmjs.com/package/dockview-core/v/8.11.1
+License text: packages/dockview/vendor/dockview-core/LICENCE.md
+## TanStack Virtual Core 3.21.0
+Package: @tanstack/virtual-core
+License: MIT
+Source: https://www.npmjs.com/package/@tanstack/virtual-core/v/3.21.0
+License text: packages/tanstack-virtual/vendor/virtual-core/LICENSE
+Official npm tarball SHA-512: O0MrvjOIoDo3tyRhYiMlIb0h1eOlHvpf6olbS61ZsXUOJXNrujJ+1/1psQa53nDPubfohlpvZ3disn4KyR7Wjg==
+## Apache ECharts 6.1.0
+Package: echarts
+License: Apache-2.0
+Source: https://www.npmjs.com/package/echarts/v/6.1.0
+License text: packages/echarts/vendor/echarts/LICENSE
+Original NOTICE, when present: packages/echarts/vendor/echarts/NOTICE
+
+## ZRender 6.1.0 (Apache ECharts runtime dependency)
+Package: zrender
+License: BSD-3-Clause
+Source: https://www.npmjs.com/package/zrender/v/6.1.0
+License text: packages/echarts/vendor/zrender/LICENSE
+
+## tslib 2.3.0 (ECharts and ZRender runtime dependency)
+Package: tslib
+License: 0BSD
+Source: https://www.npmjs.com/package/tslib/v/2.3.0
+License text: packages/echarts/vendor/tslib/LICENSE

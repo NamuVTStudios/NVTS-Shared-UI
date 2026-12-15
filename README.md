@@ -57,3 +57,31 @@ Shared assets and code are distributed under the MIT License; see `LICENSE`. Thi
 - Avoid deeply nested control flow; prefer guard clauses and focused helper functions.
 - Work incrementally, with tests and regression review after each meaningful change.
 - Do not describe a feature as implemented until verifiable code and tests support the claim.
+## Floating UI positioning (vendored runtime)
+
+`@nvts/shared-ui/floating-ui` exposes the pinned Floating UI DOM runtime `1.8.0` through a lazy, framework-neutral adapter. The official MIT-licensed ESM distributions for `@floating-ui/dom` and its required `@floating-ui/core` and `@floating-ui/utils` dependencies are vendored locally; their package licenses and metadata are retained under `packages/floating-ui/vendor/`.
+
+The adapter provides `loadFloatingUI()`, `computeFloatingPosition()` and `autoUpdateFloatingPosition()`. It is intended for DOM-based tooltips, popovers, dropdowns and anchored UI. It does not implement interaction state, focus management, keyboard navigation or accessibility patterns by itself; those remain responsibilities of the consuming UI components.
+
+The runtime is registered in Shared UI only. No consumer assignments are made during this integration. Browser layout and collision behavior must be verified in a real browser before consumers adopt it.
+## Dockview layout engine (vendored runtime)
+
+`@nvts/shared-ui/dockview` exposes the framework-neutral JavaScript Dockview runtime `8.11.1` through a lazy adapter. The official `dockview` package and its exact `dockview-core` runtime dependency are vendored locally under `packages/dockview/vendor/`; the React, Vue, Angular and Enterprise packages are not included. Both packages are MIT-licensed and retain their authoritative per-package `LICENCE.md` files and package metadata.
+
+The adapter exposes `loadDockview()` and `createDockview()`. Import the official stylesheet through `@nvts/shared-ui/dockview/styles.css` or the `@nvts/shared-ui/dockview/styles/*` subpath. Dockview provides panel groups, tabs, split views, drag-and-drop docking, floating groups and layout serialization. It is a layout engine, not an application shell or domain-specific workspace implementation.
+
+No consumer assignments are made during this integration. Browser-level docking, drag-and-drop, resize, serialization and restore behavior must be validated before consumers adopt it.
+## TanStack Virtual core (vendored runtime)
+
+`@nvts/shared-ui/tanstack-virtual` exposes the framework-neutral `@tanstack/virtual-core` runtime `3.21.0` through a lazy adapter. The official ESM distribution, TypeScript declarations, package metadata and MIT license are vendored locally under `packages/tanstack-virtual/vendor/virtual-core/`. No React, Vue, Svelte, Solid, Lit or Angular adapters are included, and the runtime has no declared package dependencies.
+
+Use `loadTanStackVirtual()` to access the complete core API, `createElementVirtualizer()` for element-scrolling containers, or `createWindowVirtualizer()` for window-scrolling layouts. The factories provide the matching official observers and scroll functions by default while allowing explicit overrides. The adapter mounts the core lifecycle and wires the official scroll/resize observers. Each returned instance exposes `refresh()` for a scroll host that becomes available or changes, and `dispose()` for unmount cleanup; `setOptions()` re-runs the core update lifecycle. The adapter does not render UI; consumers own markup, styling and accessibility.
+
+No consumer assignments are made during this integration. Validate large lists, variable item measurements, horizontal/vertical layouts, resize behavior and cleanup in a real browser before assigning consumers.
+## Apache ECharts 6.1.0 (vendored modular runtime)
+
+`@nvts/shared-ui/echarts` exposes the framework-neutral Apache ECharts `6.1.0` ESM API through lazy category loaders. The official ECharts, ZRender `6.1.0`, and tslib `2.3.0` packages are vendored locally under `packages/echarts/vendor/`; their original package metadata and license files are retained. ECharts is Apache-2.0 licensed, ZRender is BSD-3-Clause, and tslib is 0BSD.
+
+The adapter exposes `loadEChartsCore()`, `loadEChartsCharts()`, `loadEChartsComponents()`, `loadEChartsFeatures()`, `loadEChartsRenderers()`, and `loadEChartsModules(selection)`. Consumers must explicitly register the chart types, components, features and renderers they need with the ECharts core API. Loading is lazy by category; the adapter does not automatically register every chart or create a chart instance.
+
+The integration is framework-neutral and does not include React, Vue, Angular or other framework adapters. No consumer assignments are made during this integration. Browser rendering, resize handling, accessibility, data updates and export behavior must be validated by consumers before adoption.
